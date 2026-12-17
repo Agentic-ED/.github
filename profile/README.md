@@ -16,6 +16,7 @@ We build on open standards from the [Agentic AI Foundation (AAIF)](https://aaif.
 - [Find your Guild](#find-your-guild)
 - [Meet the 19 Guilds](#meet-the-19-guilds)
 - [Use a skill or an agent](#use-a-skill-or-an-agent)
+- [Connect your assistant, terminal or code](#connect-your-assistant-terminal-or-code)
 - [The standards we use](#the-standards-we-use)
 - [Join a Guild](#join-a-guild)
 - [How a Guild works](#how-a-guild-works)
@@ -284,6 +285,85 @@ Keep Agentic-ED.org open, safe and moving: governance, releases and the shared r
 
 Building an agent yourself? [Choose a target platform](https://agentic-ed.org/platforms) compares the places an agent can run.
 
+## Connect your assistant, terminal or code
+
+Our website isn't the only way in. You can also reach the library of skills and agents in three other ways. All three use the same library and follow the same rules.
+
+| Way in | Best for | Skills | Agents |
+|---|---|---|---|
+| [**Connector (MCP)**](#the-connector-mcp) | Asking an AI assistant in a chat | Read and build | Read |
+| [**Command-line tool (CLI)**](#the-command-line-tool-cli) | Typing commands in a terminal, and scripts | Read and build | Coming in version 0.2.0 |
+| [**API**](#the-api) | Your own code | Read and build | Read |
+
+**Reading is free and needs no account.** You can search the library, read a skill or an agent, and get its files.
+
+**Building needs an API key or a sign-in.** Building means checking a skill draft, saving it and sending it to your Guild. This access comes with a paid membership, which opens in 2027, or with a role such as Guild lead. Until then, every member can build free with the [skill builder](https://agentic-ed.org/build/skill) on our site.
+
+An API key works like a password. Never paste one into a chat, an issue or a file you share.
+
+### The connector (MCP)
+
+A connector lets an assistant use a service from inside a chat. Ours uses the Model Context Protocol (MCP), so it works with assistants that support MCP connectors. There is nothing to install. Add this address as a connector in your assistant's settings:
+
+```text
+https://agentic-ed.org/api/mcp
+```
+
+Then ask in your own words. For example:
+
+- "Find Agentic-ED.org skills for writing learning objectives."
+- "Show me the agents in The Parliament and what each one does."
+- "Get the files for the orchestrate skill."
+
+[See every tool the connector offers](https://agentic-ed.org/developers#connector).
+
+### The command-line tool (CLI)
+
+The tool is called `guild`. You type its commands in a terminal. It needs [Node.js](https://nodejs.org) 20 or newer. Try it without installing anything:
+
+```bash
+npx @agentic-ed/guild skills list
+```
+
+To keep it on your computer, install it once:
+
+```bash
+npm install -g @agentic-ed/guild
+```
+
+| Command | What it does |
+|---|---|
+| `guild skills list --search "review"` | Searches the library |
+| `guild skills show orchestrate` | Shows one skill: what it does, when to use it and its risk level |
+| `guild skills files orchestrate --out ./skills` | Saves a skill's folder to your computer |
+| `guild --help` | Lists every command, including the ones for building |
+
+The commands for agents arrive in version 0.2.0. Until then, use the connector or the API to read agents.
+
+### The API
+
+The API is a set of web addresses that answer in JSON, a text format that programs read. It starts at `https://agentic-ed.org/api/v1`. These examples use `curl`, a program that calls web addresses.
+
+```bash
+# Search skills
+curl "https://agentic-ed.org/api/v1/skills?q=review"
+
+# Get one skill's files
+curl "https://agentic-ed.org/api/v1/skills/orchestrate/files"
+
+# List one Guild's agents
+curl "https://agentic-ed.org/api/v1/agents?guild=parliament"
+
+# Get one agent's files
+curl "https://agentic-ed.org/api/v1/agents/item-reviewer/files"
+```
+
+Read the [list of every API call](https://agentic-ed.org/developers/reference), or the [OpenAPI description](https://agentic-ed.org/api/v1/openapi.json) that tools and assistants can read.
+
+### What these tools can't do
+
+They can't merge a pull request, release a version or vote. People in the Guild do that. Sending a draft opens a public pull request, and the Guild reviews it like any other. The [Developers page](https://agentic-ed.org/developers) has full examples, limits and answers to common questions.
+
 ## The standards we use
 
 The [Agentic AI Foundation (AAIF)](https://aaif.io) is a neutral home for open source projects in agentic AI. We use three of the open standards it hosts, so you can move your work between AI tools that support them.
@@ -291,7 +371,7 @@ The [Agentic AI Foundation (AAIF)](https://aaif.io) is a neutral home for open s
 | Standard | What it is | How we use it |
 |---|---|---|
 | [Agent Skills](https://agentskills.io) | A shared format for skills: a folder with a `SKILL.md` file that names the skill, describes it and gives its instructions | Skills built on our site follow the [Agent Skills specification](https://agentskills.io/specification) |
-| [Model Context Protocol (MCP)](https://modelcontextprotocol.io) | A shared way for AI assistants to connect to tools and information | [Our connector](https://agentic-ed.org/developers#connector) uses MCP, so your assistant can read our library |
+| [Model Context Protocol (MCP)](https://modelcontextprotocol.io) | A shared way for AI assistants to connect to tools and information | [Our connector](#the-connector-mcp) uses MCP, so your assistant can read our library |
 | [AGENTS.md](https://agents.md) | A shared file that tells coding assistants how to work in a repository | Every Guild's repository has an `AGENTS.md` file |
 
 We are still moving the skill template in each Guild's repository to the current Agent Skills layout. If you start from the template, check your `SKILL.md` against the specification.
@@ -443,7 +523,7 @@ Our sponsors are [edvantageAI](https://www.edvantage.ai) and [adgie](https://adg
 - [Guild Governance](https://agentic-ed.org/guild-governance): votes, elections and recalls
 - [Agent ontology](https://agentic-ed.org/ontology): the shared record every agent follows
 - [Specifications](https://agentic-ed.org/specifications): how a Guild writes an agent down, still proposed
-- [Developers](https://agentic-ed.org/developers): the API and the `guild` command
+- [Developers](https://agentic-ed.org/developers): the connector, the `guild` command and the API
 - [Terms](https://agentic-ed.org/terms) and [Privacy](https://agentic-ed.org/privacy)
 
 **On GitHub**
